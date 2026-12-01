@@ -37,6 +37,11 @@ nav {
 
 #menu-button {
     display: none;
+    background: none;
+    border: none;
+    height: auto;
+    padding: 0;
+    cursor: pointer;
 }
 
 .nav-link {
@@ -273,14 +278,66 @@ footer {
     color: #21243D
 }
 
-@media (max-width: 700px) {
 
-    .nav-link {
-        display: none;
-    }
+/* Ellipse bleue derrière la photo */
+.portrait {
+    position: relative;
+    z-index: 0;
+    width: fit-content;
+    /* prend la taille de la photo */
+    flex-shrink: 0;
+    /* ne se déforme pas dans le flex */
+    align-self: flex-start;
+}
+
+.portrait img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.portrait::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: -10px;
+    width: 100%;
+    height: 100%;
+    background-color: #EDF7FA;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+@media (max-width: 700px) {
 
     #menu-button {
         display: block;
+    }
+
+    #nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        text-align: center;
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    #nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 15px 0;
+    }
+
+    .portrait {
+        width: 250px;
+        margin: 0 auto;
     }
 
     header {
@@ -321,6 +378,5 @@ footer {
     #coordonnees {
         display: none;
     }
-
 
 }
